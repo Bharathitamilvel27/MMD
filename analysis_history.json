@@ -1,0 +1,608 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-03-16T15:49:03.891268",
+    "message": "br-icloud.com.br",
+    "verdict": "MALICIOUS",
+    "score": 24.0,
+    "urls_count": 1,
+    "ips_count": 0,
+    "full_result": {
+      "input_message": "br-icloud.com.br",
+      "urls_found": [
+        "https://br-icloud.com.br"
+      ],
+      "ip_addresses_found": [],
+      "analysis": {
+        "status": "MALICIOUS",
+        "final_verdict": "MALICIOUS",
+        "combined_score": 24.0,
+        "confidence": "high",
+        "gemini_score": 30,
+        "vt_scores": [
+          15
+        ],
+        "vt_average": 15.0,
+        "vt_max": 15,
+        "url_threat_score": 0,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=15: >=5\u2192MALICIOUS"
+      },
+      "url_scans": [
+        {
+          "url": "https://br-icloud.com.br",
+          "score": 15,
+          "malicious_count": 15,
+          "total_scans": 95,
+          "last_analysis_date": 1773473644,
+          "cached": true
+        }
+      ],
+      "ip_scans": [],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 2,
+          "daily_limit": 500,
+          "daily_remaining": 498,
+          "minute_used": 0,
+          "minute_limit": 4,
+          "minute_remaining": 4,
+          "daily_reset": "2026-03-17T15:24:50.892933"
+        },
+        "gemini": {
+          "daily_used": 3,
+          "daily_limit": 300,
+          "daily_remaining": 297,
+          "minute_used": 1,
+          "minute_limit": 15,
+          "minute_remaining": 14,
+          "daily_reset": "2026-03-17T15:24:49.858187"
+        }
+      }
+    }
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-03-16T16:43:30.752176",
+    "message": "8.8.8.8",
+    "verdict": "SUSPICIOUS",
+    "score": 18.4,
+    "urls_count": 1,
+    "ips_count": 1,
+    "full_result": {
+      "input_message": "8.8.8.8",
+      "urls_found": [
+        "https://8.8.8.8"
+      ],
+      "ip_addresses_found": [
+        "8.8.8.8"
+      ],
+      "analysis": {
+        "status": "SUSPICIOUS",
+        "final_verdict": "SUSPICIOUS",
+        "combined_score": 18.4,
+        "confidence": "high",
+        "gemini_score": 30,
+        "vt_scores": [
+          1
+        ],
+        "vt_average": 1.0,
+        "vt_max": 1,
+        "url_threat_score": 60,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=1: 1-5\u2192SUSPICIOUS"
+      },
+      "url_scans": [
+        {
+          "url": "https://8.8.8.8",
+          "score": 1,
+          "malicious_count": 1,
+          "total_scans": 95,
+          "last_analysis_date": 1773133197,
+          "cached": true
+        }
+      ],
+      "ip_scans": [
+        {
+          "ip": "8.8.8.8",
+          "score": 0,
+          "malicious_count": 0,
+          "total_scans": 94,
+          "last_analysis_date": 1773642445,
+          "quota_remaining_daily": 497,
+          "quota_remaining_minute": 3
+        }
+      ],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 3,
+          "daily_limit": 500,
+          "daily_remaining": 497,
+          "minute_used": 1,
+          "minute_limit": 4,
+          "minute_remaining": 3,
+          "daily_reset": "2026-03-17T15:24:50.892933"
+        },
+        "gemini": {
+          "daily_used": 5,
+          "daily_limit": 300,
+          "daily_remaining": 295,
+          "minute_used": 1,
+          "minute_limit": 15,
+          "minute_remaining": 14,
+          "daily_reset": "2026-03-17T15:24:49.858187"
+        }
+      }
+    }
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-03-17T12:00:14.579574",
+    "message": "http://824555.com/app/member/SportOption.php?uid=guest&langx=gb",
+    "verdict": "SAFE",
+    "score": 18.0,
+    "urls_count": 1,
+    "ips_count": 0,
+    "full_result": {
+      "input_message": "http://824555.com/app/member/SportOption.php?uid=guest&langx=gb",
+      "urls_found": [
+        "http://824555.com/app/member/SportOption.php?uid=guest&langx=gb"
+      ],
+      "ip_addresses_found": [],
+      "analysis": {
+        "status": "SAFE",
+        "final_verdict": "SAFE",
+        "combined_score": 18.0,
+        "confidence": "medium",
+        "gemini_score": 30,
+        "vt_scores": [
+          0
+        ],
+        "vt_average": 0.0,
+        "vt_max": 0,
+        "url_threat_score": 0,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=0: Use fallback logic"
+      },
+      "url_scans": [
+        {
+          "url": "http://824555.com/app/member/SportOption.php?uid=guest&langx=gb",
+          "score": 0,
+          "malicious_count": 0,
+          "total_scans": 90,
+          "last_analysis_date": 1690195141,
+          "quota_remaining_daily": 499,
+          "quota_remaining_minute": 3
+        }
+      ],
+      "ip_scans": [],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 1,
+          "daily_limit": 500,
+          "daily_remaining": 499,
+          "minute_used": 1,
+          "minute_limit": 4,
+          "minute_remaining": 3,
+          "daily_reset": "2026-03-18T11:58:11.089226"
+        },
+        "gemini": {
+          "daily_used": 1,
+          "daily_limit": 300,
+          "daily_remaining": 299,
+          "minute_used": 1,
+          "minute_limit": 15,
+          "minute_remaining": 14,
+          "daily_reset": "2026-03-18T11:58:09.934211"
+        }
+      }
+    }
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-03-17T12:01:10.492673",
+    "message": "https://docs.google.com/spreadsheet/viewform?formkey=dGg2Z1lCUHlSdjllTVNRUW50TFIzSkE6MQ",
+    "verdict": "SAFE",
+    "score": 18.0,
+    "urls_count": 1,
+    "ips_count": 0,
+    "full_result": {
+      "input_message": "https://docs.google.com/spreadsheet/viewform?formkey=dGg2Z1lCUHlSdjllTVNRUW50TFIzSkE6MQ",
+      "urls_found": [
+        "https://docs.google.com/spreadsheet/viewform?formkey=dGg2Z1lCUHlSdjllTVNRUW50TFIzSkE6MQ"
+      ],
+      "ip_addresses_found": [],
+      "analysis": {
+        "status": "SAFE",
+        "final_verdict": "SAFE",
+        "combined_score": 18.0,
+        "confidence": "medium",
+        "gemini_score": 30,
+        "vt_scores": [
+          0
+        ],
+        "vt_average": 0.0,
+        "vt_max": 0,
+        "url_threat_score": 0,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=0: Use fallback logic"
+      },
+      "url_scans": [
+        {
+          "url": "https://docs.google.com/spreadsheet/viewform?formkey=dGg2Z1lCUHlSdjllTVNRUW50TFIzSkE6MQ",
+          "score": 0,
+          "malicious_count": 0,
+          "total_scans": 95,
+          "last_analysis_date": 1772748449,
+          "quota_remaining_daily": 498,
+          "quota_remaining_minute": 2
+        }
+      ],
+      "ip_scans": [],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 2,
+          "daily_limit": 500,
+          "daily_remaining": 498,
+          "minute_used": 2,
+          "minute_limit": 4,
+          "minute_remaining": 2,
+          "daily_reset": "2026-03-18T11:58:11.089226"
+        },
+        "gemini": {
+          "daily_used": 2,
+          "daily_limit": 300,
+          "daily_remaining": 298,
+          "minute_used": 2,
+          "minute_limit": 15,
+          "minute_remaining": 13,
+          "daily_reset": "2026-03-18T11:58:09.934211"
+        }
+      }
+    }
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-03-17T12:01:57.133239",
+    "message": "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+    "verdict": "MALICIOUS",
+    "score": 20.8,
+    "urls_count": 1,
+    "ips_count": 0,
+    "full_result": {
+      "input_message": "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+      "urls_found": [
+        "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/"
+      ],
+      "ip_addresses_found": [],
+      "analysis": {
+        "status": "MALICIOUS",
+        "final_verdict": "MALICIOUS",
+        "combined_score": 20.8,
+        "confidence": "high",
+        "gemini_score": 30,
+        "vt_scores": [
+          7
+        ],
+        "vt_average": 7.0,
+        "vt_max": 7,
+        "url_threat_score": 0,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=7: >=5\u2192MALICIOUS"
+      },
+      "url_scans": [
+        {
+          "url": "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+          "score": 7,
+          "malicious_count": 7,
+          "total_scans": 95,
+          "last_analysis_date": 1773445306,
+          "quota_remaining_daily": 497,
+          "quota_remaining_minute": 2
+        }
+      ],
+      "ip_scans": [],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 3,
+          "daily_limit": 500,
+          "daily_remaining": 497,
+          "minute_used": 2,
+          "minute_limit": 4,
+          "minute_remaining": 2,
+          "daily_reset": "2026-03-18T11:58:11.089226"
+        },
+        "gemini": {
+          "daily_used": 3,
+          "daily_limit": 300,
+          "daily_remaining": 297,
+          "minute_used": 2,
+          "minute_limit": 15,
+          "minute_remaining": 13,
+          "daily_reset": "2026-03-18T11:58:09.934211"
+        }
+      }
+    }
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-03-17T12:07:44.207654",
+    "message": "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+    "verdict": "MALICIOUS",
+    "score": 20.8,
+    "urls_count": 1,
+    "ips_count": 0,
+    "full_result": {
+      "input_message": "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+      "urls_found": [
+        "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/"
+      ],
+      "ip_addresses_found": [],
+      "analysis": {
+        "status": "MALICIOUS",
+        "final_verdict": "MALICIOUS",
+        "combined_score": 20.8,
+        "confidence": "high",
+        "gemini_score": 30,
+        "vt_scores": [
+          7
+        ],
+        "vt_average": 7.0,
+        "vt_max": 7,
+        "url_threat_score": 0,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=7: >=5\u2192MALICIOUS"
+      },
+      "url_scans": [
+        {
+          "url": "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+          "score": 7,
+          "malicious_count": 7,
+          "total_scans": 95,
+          "last_analysis_date": 1773445306,
+          "cached": true
+        }
+      ],
+      "ip_scans": [],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 3,
+          "daily_limit": 500,
+          "daily_remaining": 497,
+          "minute_used": 0,
+          "minute_limit": 4,
+          "minute_remaining": 4,
+          "daily_reset": "2026-03-18T11:58:11.089226"
+        },
+        "gemini": {
+          "daily_used": 4,
+          "daily_limit": 300,
+          "daily_remaining": 296,
+          "minute_used": 1,
+          "minute_limit": 15,
+          "minute_remaining": 14,
+          "daily_reset": "2026-03-18T11:58:09.934211"
+        }
+      }
+    }
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-03-17T12:08:21.442429",
+    "message": "hi",
+    "verdict": "SAFE",
+    "score": 18.0,
+    "urls_count": 0,
+    "ips_count": 0,
+    "full_result": {
+      "input_message": "hi",
+      "urls_found": [],
+      "ip_addresses_found": [],
+      "analysis": {
+        "status": "SAFE",
+        "final_verdict": "SAFE",
+        "combined_score": 18.0,
+        "confidence": "medium",
+        "gemini_score": 30,
+        "vt_scores": [],
+        "vt_average": 0,
+        "vt_max": 0,
+        "url_threat_score": 0,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=0: Use fallback logic"
+      },
+      "url_scans": [],
+      "ip_scans": [],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 3,
+          "daily_limit": 500,
+          "daily_remaining": 497,
+          "minute_used": 0,
+          "minute_limit": 4,
+          "minute_remaining": 4,
+          "daily_reset": "2026-03-18T11:58:11.089226"
+        },
+        "gemini": {
+          "daily_used": 5,
+          "daily_limit": 300,
+          "daily_remaining": 295,
+          "minute_used": 2,
+          "minute_limit": 15,
+          "minute_remaining": 13,
+          "daily_reset": "2026-03-18T11:58:09.934211"
+        }
+      }
+    }
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-03-21T20:35:03.252909",
+    "message": "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+    "verdict": "MALICIOUS",
+    "score": 20.8,
+    "urls_count": 1,
+    "ips_count": 0,
+    "full_result": {
+      "input_message": "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+      "urls_found": [
+        "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/"
+      ],
+      "ip_addresses_found": [],
+      "analysis": {
+        "status": "MALICIOUS",
+        "final_verdict": "MALICIOUS",
+        "combined_score": 20.8,
+        "confidence": "high",
+        "gemini_score": 30,
+        "vt_scores": [
+          7
+        ],
+        "vt_average": 7.0,
+        "vt_max": 7,
+        "url_threat_score": 0,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=7: >=5\u2192MALICIOUS"
+      },
+      "url_scans": [
+        {
+          "url": "http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+          "score": 7,
+          "malicious_count": 7,
+          "total_scans": 95,
+          "last_analysis_date": 1773445306,
+          "cached": true
+        }
+      ],
+      "ip_scans": [],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 0,
+          "daily_limit": 500,
+          "daily_remaining": 500,
+          "minute_used": 0,
+          "minute_limit": 4,
+          "minute_remaining": 4,
+          "daily_reset": "2026-03-22T20:15:48.413211"
+        },
+        "gemini": {
+          "daily_used": 1,
+          "daily_limit": 300,
+          "daily_remaining": 299,
+          "minute_used": 1,
+          "minute_limit": 15,
+          "minute_remaining": 14,
+          "daily_reset": "2026-03-22T20:15:45.502763"
+        }
+      }
+    }
+  },
+  {
+    "id": 11,
+    "timestamp": "2026-03-28T10:53:45.768399",
+    "message": "hello",
+    "verdict": "SAFE",
+    "score": 18.0,
+    "urls_count": 0,
+    "ips_count": 0,
+    "full_result": {
+      "input_message": "hello",
+      "urls_found": [],
+      "ip_addresses_found": [],
+      "analysis": {
+        "status": "SAFE",
+        "final_verdict": "SAFE",
+        "combined_score": 18.0,
+        "confidence": "medium",
+        "gemini_score": 30,
+        "vt_scores": [],
+        "vt_average": 0,
+        "vt_max": 0,
+        "url_threat_score": 0,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=0: Use fallback logic"
+      },
+      "url_scans": [],
+      "ip_scans": [],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 0,
+          "daily_limit": 500,
+          "daily_remaining": 500,
+          "minute_used": 0,
+          "minute_limit": 4,
+          "minute_remaining": 4,
+          "daily_reset": "2026-03-29T10:53:14.428282"
+        },
+        "gemini": {
+          "daily_used": 1,
+          "daily_limit": 300,
+          "daily_remaining": 299,
+          "minute_used": 1,
+          "minute_limit": 15,
+          "minute_remaining": 14,
+          "daily_reset": "2026-03-29T10:53:13.648311"
+        }
+      }
+    }
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-06-11T14:01:35.092207",
+    "message": "hi",
+    "verdict": "SAFE",
+    "score": 18.0,
+    "urls_count": 0,
+    "ips_count": 0,
+    "full_result": {
+      "input_message": "hi",
+      "urls_found": [],
+      "ip_addresses_found": [],
+      "analysis": {
+        "status": "SAFE",
+        "final_verdict": "SAFE",
+        "combined_score": 18.0,
+        "confidence": "medium",
+        "gemini_score": 30,
+        "vt_scores": [],
+        "vt_average": 0,
+        "vt_max": 0,
+        "url_threat_score": 0,
+        "threshold_malicious": 60,
+        "threshold_suspicious": 30,
+        "vt_decision_rule": "VT max=0: Use fallback logic"
+      },
+      "url_scans": [],
+      "ip_scans": [],
+      "api_quotas": {
+        "virustotal": {
+          "daily_used": 0,
+          "daily_limit": 500,
+          "daily_remaining": 500,
+          "minute_used": 0,
+          "minute_limit": 4,
+          "minute_remaining": 4,
+          "daily_reset": "2026-06-12T14:00:06.608366"
+        },
+        "gemini": {
+          "daily_used": 1,
+          "daily_limit": 300,
+          "daily_remaining": 299,
+          "minute_used": 1,
+          "minute_limit": 15,
+          "minute_remaining": 14,
+          "daily_reset": "2026-06-12T14:00:04.991225"
+        }
+      }
+    }
+  }
+]

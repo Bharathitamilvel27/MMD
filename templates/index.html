@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MMD - Malicious Message Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛡️ MMD - Malicious Message Detector</h1>
+                <p>Analyze messages for phishing, malware, and security threats</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item" id="quotaStatus">
+                    <span class="stat-label">API Quota</span>
+                    <span class="stat-value loading">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Analysis Section -->
+            <section class="analysis-section">
+                <div class="section-header">
+                    <h2>📝 Analyze Message</h2>
+                </div>
+                
+                <div class="analyzer-card">
+                    <form id="analyzeForm" class="analyze-form">
+                        <div class="form-group">
+                            <label for="messageInput">Enter message to analyze:</label>
+                            <textarea 
+                                id="messageInput" 
+                                name="message" 
+                                placeholder="Paste a message, email, or text here..."
+                                rows="6"
+                                required
+                            ></textarea>
+                            <div class="char-count">
+                                <span id="charCount">0</span> / 50000 characters
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="analyzeBtn">
+                                <span>🔍 Analyze Message</span>
+                            </button>
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="loading-indicator hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing message...</p>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsContainer" class="results-container hidden">
+                    <div class="results-card">
+                        <!-- Verdict -->
+                        <div class="verdict-section" id="verdictSection">
+                            <div class="verdict-box" id="verdictBox">
+                                <div class="verdict-icon" id="verdictIcon">⏳</div>
+                                <div class="verdict-content">
+                                    <h3 id="verdictText">Analyzing...</h3>
+                                    <p id="verdictDesc">Processing your message</p>
+                                </div>
+                                <div class="verdict-score">
+                                    <div class="score-display" id="scoreDisplay">-</div>
+                                    <div class="score-label">Score</div>
+                                </div>
+                            </div>
+                            
+                            <div class="verdict-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="detail-value" id="statusValue">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Confidence</span>
+                                    <span class="detail-value" id="confidenceValue">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Timestamp</span>
+                                    <span class="detail-value" id="timestampValue">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tabs -->
+                        <div class="tabs-section">
+                            <div class="tabs">
+                                <button class="tab-btn active" data-tab="analysis">Analysis</button>
+                                <button class="tab-btn" data-tab="urls">URLs & IPs</button>
+                                <button class="tab-btn" data-tab="scores">Scores</button>
+                            </div>
+
+                            <!-- Analysis Tab -->
+                            <div id="analysis-tab" class="tab-content active">
+                                <div class="info-grid">
+                                    <div class="info-box">
+                                        <h4>Gemini LLM Analysis</h4>
+                                        <div class="score-bar">
+                                            <div class="score-fill" id="geminiBar" style="width: 0%"></div>
+                                        </div>
+                                        <p id="geminiScore">Score: - / 100</p>
+                                    </div>
+                                    <div class="info-box">
+                                        <h4>VirusTotal Detection</h4>
+                                        <div class="score-bar">
+                                            <div class="score-fill" id="vtBar" style="width: 0%"></div>
+                                        </div>
+                                        <p id="vtScore">Max: - / 100</p>
+                                    </div>
+                                </div>
+                                <div class="analysis-text">
+                                    <h4>Combined Score: <span id="combinedScoreText">-</span></h4>
+                                    <div class="threat-levels">
+                                        <div class="level-item">
+                                            <span class="level-badge safe">SAFE</span>
+                                            <span class="level-range">0-29</span>
+                                        </div>
+                                        <div class="level-item">
+                                            <span class="level-badge suspicious">SUSPICIOUS</span>
+                                            <span class="level-range">30-59</span>
+                                        </div>
+                                        <div class="level-item">
+                                            <span class="level-badge malicious">MALICIOUS</span>
+                                            <span class="level-range">60-100</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- URLs & IPs Tab -->
+                            <div id="urls-tab" class="tab-content">
+                                <div class="ioc-section">
+                                    <h4>🔗 URLs Found <span id="urlCount" class="count-badge">0</span></h4>
+                                    <div id="urlsList" class="ioc-list">
+                                        <p class="empty-message">No URLs found</p>
+                                    </div>
+                                </div>
+                                <div class="ioc-section">
+                                    <h4>🖥️ IP Addresses Found <span id="ipCount" class="count-badge">0</span></h4>
+                                    <div id="ipsList" class="ioc-list">
+                                        <p class="empty-message">No IP addresses found</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Scores Tab -->
+                            <div id="scores-tab" class="tab-content">
+                                <div class="scores-detail">
+                                    <h4>VT Detection Scores</h4>
+                                    <div id="vtScoresList" class="scores-list">
+                                        <p class="empty-message">No URL scans</p>
+                                    </div>
+                                    <h4 style="margin-top: 20px;">IP Reputation Scores</h4>
+                                    <div id="ipScoresList" class="scores-list">
+                                        <p class="empty-message">No IP scans</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorContainer" class="error-message hidden">
+                    <span class="error-icon">❌</span>
+                    <div class="error-content">
+                        <h4>Error</h4>
+                        <p id="errorText"></p>
+                    </div>
+                    <button class="error-close" onclick="closeError()">×</button>
+                </div>
+            </section>
+
+            <!-- API Quotas Section -->
+            <section class="quotas-section">
+                <div class="section-header">
+                    <h2>📊 API Quotas</h2>
+                </div>
+
+                <div class="quotas-grid">
+                    <!-- VirusTotal Quota -->
+                    <div class="quota-card">
+                        <h3>VirusTotal</h3>
+                        <div class="quota-body">
+                            <div class="quota-item">
+                                <div class="quota-header">
+                                    <span>Daily Quota</span>
+                                    <span class="quota-percent" id="vtDailyPercent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="vtDailyBar" style="width: 0%"></div>
+                                </div>
+                                <div class="quota-text">
+                                    <span id="vtDailyUsed">0</span> / <span id="vtDailyLimit">500</span>
+                                </div>
+                            </div>
+                            
+                            <div class="quota-item">
+                                <div class="quota-header">
+                                    <span>Per-Minute Quota</span>
+                                    <span class="quota-percent" id="vtMinutePercent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="vtMinuteBar" style="width: 0%"></div>
+                                </div>
+                                <div class="quota-text">
+                                    <span id="vtMinuteUsed">0</span> / <span id="vtMinuteLimit">4</span>
+                                </div>
+                            </div>
+                            
+                            <div class="quota-reset">
+                                <small>Reset: <span id="vtReset">-</span></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gemini Quota -->
+                    <div class="quota-card">
+                        <h3>Gemini API</h3>
+                        <div class="quota-body">
+                            <div class="quota-item">
+                                <div class="quota-header">
+                                    <span>Daily Quota</span>
+                                    <span class="quota-percent" id="geminiDailyPercent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="geminiDailyBar" style="width: 0%"></div>
+                                </div>
+                                <div class="quota-text">
+                                    <span id="geminiDailyUsed">0</span> / <span id="geminiDailyLimit">300</span>
+                                </div>
+                            </div>
+                            
+                            <div class="quota-item">
+                                <div class="quota-header">
+                                    <span>Per-Minute Quota</span>
+                                    <span class="quota-percent" id="geminiMinutePercent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="geminiMinuteBar" style="width: 0%"></div>
+                                </div>
+                                <div class="quota-text">
+                                    <span id="geminiMinuteUsed">0</span> / <span id="geminiMinuteLimit">15</span>
+                                </div>
+                            </div>
+                            
+                            <div class="quota-reset">
+                                <small>Reset: <span id="geminiReset">-</span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quota Refresh Button -->
+                <div class="quota-actions">
+                    <button class="btn btn-secondary" onclick="refreshQuotas()">🔄 Refresh Quotas</button>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section">
+                <div class="section-header">
+                    <h2>📜 Analysis History</h2>
+                    <button class="btn btn-small" onclick="loadHistory()">Refresh</button>
+                </div>
+
+                <div class="history-container">
+                    <div id="historyList" class="history-list">
+                        <p class="empty-message">No analyses yet</p>
+                    </div>
+                    
+                    <div class="history-pagination">
+                        <button class="btn btn-small" onclick="prevPage()" id="prevBtn">← Previous</button>
+                        <span id="pageInfo">Page 1</span>
+                        <button class="btn btn-small" onclick="nextPage()" id="nextBtn">Next →</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Malicious Message Detector - Secure Your Communications</p>
+            <p><small>VirusTotal API (Free) | Gemini API (Free) | Rate Limited & Cached</small></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

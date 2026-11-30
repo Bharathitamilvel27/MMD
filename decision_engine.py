@@ -67,13 +67,15 @@ def combine_results(gemini_result: dict, vt_results: list, urls: list = None) ->
     combined_score = (gemini_score * GEMINI_WEIGHT) + (vt_score_avg * VT_WEIGHT)
 
     return {
+        "status": final_verdict,
         "final_verdict": final_verdict,
+        "combined_score": round(combined_score, 2),
+        "confidence": "high" if max_vt_score > 0 else "medium",
         "gemini_score": gemini_score,
         "vt_scores": vt_scores,
         "vt_average": round(vt_score_avg, 2),
         "vt_max": max_vt_score,
         "url_threat_score": url_threat_analysis["highest_threat_score"],
-        "combined_score": round(combined_score, 2),
         "threshold_malicious": THRESHOLD_MALICIOUS,
         "threshold_suspicious": THRESHOLD_SUSPICIOUS,
         "vt_decision_rule": f"VT max={max_vt_score}: {'>=5→MALICIOUS' if max_vt_score >= 5 else f'1-5→SUSPICIOUS' if max_vt_score > 0 else 'Use fallback logic'}"

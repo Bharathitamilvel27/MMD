@@ -1,0 +1,51 @@
+{
+  "url_https://8.8.8.8": {
+    "score": 1,
+    "malicious_count": 1,
+    "total_scans": 95,
+    "last_analysis_date": 1773133197,
+    "cached_at": "2026-03-16T15:25:25.476006"
+  },
+  "url_https://br-icloud.com.br": {
+    "score": 15,
+    "malicious_count": 15,
+    "total_scans": 95,
+    "last_analysis_date": 1773473644,
+    "cached_at": "2026-03-16T15:37:05.453612"
+  },
+  "ip_8.8.8.8": {
+    "score": 0,
+    "malicious_count": 0,
+    "total_scans": 94,
+    "last_analysis_date": 1773642445,
+    "cached_at": "2026-03-16T16:43:30.745043"
+  },
+  "url_http://824555.com/app/member/SportOption.php?uid=guest&langx=gb": {
+    "score": 0,
+    "malicious_count": 0,
+    "total_scans": 90,
+    "last_analysis_date": 1690195141,
+    "cached_at": "2026-03-17T12:00:14.571091"
+  },
+  "url_https://docs.google.com/spreadsheet/viewform?formkey=dGg2Z1lCUHlSdjllTVNRUW50TFIzSkE6MQ": {
+    "score": 0,
+    "malicious_count": 0,
+    "total_scans": 95,
+    "last_analysis_date": 1772748449,
+    "cached_at": "2026-03-17T12:01:10.488053"
+  },
+  "url_http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/": {
+    "score": 7,
+    "malicious_count": 7,
+    "total_scans": 95,
+    "last_analysis_date": 1773445306,
+    "cached_at": "2026-03-21T20:17:18.844503"
+  },
+  "url_http://9779.info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/\"": {
+    "score": 0,
+    "malicious_count": 0,
+    "total_scans": 0,
+    "status": "not_scanned",
+    "cached_at": "2026-03-21T20:16:28.685131"
+  }
+}
